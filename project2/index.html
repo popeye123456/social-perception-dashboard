@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>PolitiLens — Sentiment & Topic Intelligence</title>
+    <meta name="description"
+        content="Sentiment & Topic Intelligence Dashboard — FR4/FR5/FR6 Social Perception Analytics" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg: #f4f1eb;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --header: #1a2a4a;
+            --accent: #1a2a4a;
+            --gold: #c9a84c;
+            --gold2: #e8c878;
+            --green: #1a7a4a;
+            --red: #c0392b;
+            --yellow: #d4a017;
+            --blue: #1a4a8a;
+            --text: #1a1a2e;
+            --muted: #6b7280;
+            --muted2: #9ca3af;
+            --border: #e2ddd5;
+            --x: #1da1f2;
+            --fb: #1877f2;
+            --ig: #e1306c;
+            --neg: #c0392b;
+            --pos: #1a7a4a;
+            --neu: #d4a017;
+            --shadow: 0 4px 24px rgba(26, 42, 74, .10);
+            --shadow-lg: 0 8px 40px rgba(26, 42, 74, .16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c9a84c55;
+            border-radius: 4px
+        }
+
+        /* ── HEADER ─────────────────────────────────────────── */
+        .header {
+            background: var(--header);
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--gold)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px
+        }
+
+        .brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: #fff;
+            letter-spacing: .5px
+        }
+
+        .brand span {
+            font-size: .75rem;
+            color: var(--gold2);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(201, 168, 76, .15);
+            border: 1px solid rgba(201, 168, 76, .4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: var(--gold2);
+            font-size: .72rem;
+            font-weight: 600
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: blink 1.4s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .header-time {
+            font-size: .72rem;
+            color: var(--gold2);
+            opacity: .8
+        }
+
+        /* ── LAYOUT ─────────────────────────────────────────── */
+        .wrap {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px 28px
+        }
+
+        /* ── PROFILE STRIP ──────────────────────────────────── */
+        .profile-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px
+        }
+
+        .profile-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold), var(--accent))
+        }
+
+        .profile-card:hover {
+            box-shadow: var(--shadow-lg)
+        }
+
+        .avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            flex-shrink: 0;
+            object-fit: cover
+        }
+
+        .avatar-co {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            border: 3px solid var(--accent);
+            flex-shrink: 0;
+            object-fit: cover
+        }
+
+        .pinfo-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 2px
+        }
+
+        .pinfo-role {
+            font-size: .73rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 9px
+        }
+
+        .pinfo-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 10px
+        }
+
+        .pmeta-r {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .71rem;
+            color: var(--muted)
+        }
+
+        .pmeta-r span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text);
+            font-weight: 500
+        }
+
+        .handles {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap
+        }
+
+        .hdl {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: .67rem;
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .hdl.x-h {
+            background: #e8f5fe;
+            color: var(--x);
+            border: 1px solid #bee3fc
+        }
+
+        .hdl.fb-h {
+            background: #e8f0fe;
+            color: var(--fb);
+            border: 1px solid #bfd3fc
+        }
+
+        .hdl.ig-h {
+            background: #fde8ee;
+            color: var(--ig);
+            border: 1px solid #f9bed1
+        }
+
+        /* ── FILTER BAR ─────────────────────────────────────── */
+        .filters {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow)
+        }
+
+        .flabel {
+            font-size: .68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            color: var(--muted);
+            white-space: nowrap
+        }
+
+        .pills {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap
+        }
+
+        .pill {
+            padding: 4px 13px;
+            border-radius: 20px;
+            font-size: .73rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            transition: all .18s;
+            font-family: 'Inter', sans-serif
+        }
+
+        .pill:hover {
+            border-color: var(--gold);
+            color: var(--gold)
+        }
+
+        .pill.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent)
+        }
+
+        .pill.x-p.active {
+            background: var(--x);
+            border-color: var(--x)
+        }
+
+        .pill.fb-p.active {
+            background: var(--fb);
+            border-color: var(--fb)
+        }
+
+        .pill.ig-p.active {
+            background: var(--ig);
+            border-color: var(--ig)
+        }
+
+        .filter-div {
+            width: 1px;
+            height: 26px;
+            background: var(--border)
+        }
+
+        /* ── KPI ROW ────────────────────────────────────────── */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-bottom: 20px
+        }
+
+        .kpi {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform .18s, box-shadow .18s;
+            cursor: default;
+            position: relative;
+            overflow: hidden
+        }
+
+        .kpi:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg)
+        }
+
+        .kpi-top {
+            width: 100%;
+            height: 3px;
+            border-radius: 3px;
+            margin-bottom: 12px
+        }
+
+        .kpi-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 3px
+        }
+
+        .kpi-lbl {
+            font-size: .67rem;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 4px
+        }
+
+        .kpi-delta {
+            font-size: .7rem;
+            font-weight: 600
+        }
+
+        .kpi-delta.up {
+            color: var(--green)
+        }
+
+        .kpi-delta.down {
+            color: var(--red)
+        }
+
+        .kpi-delta.neu {
+            color: var(--yellow)
+        }
+
+        /* Perception Index special */
+        .perception-kpi {
+            background: linear-gradient(135deg, var(--accent) 0%, #142040 100%);
+            border: none;
+            color: #fff
+        }
+
+        .perception-kpi .kpi-lbl {
+            color: rgba(255, 255, 255, .65)
+        }
+
+        .perception-kpi .kpi-delta {
+            color: var(--gold2)
+        }
+
+        .percept-ring {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 6px
+        }
+
+        /* ── GRID ───────────────────────────────────────────── */
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        /* ── CARD ───────────────────────────────────────────── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg)
+        }
+
+        .card-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: .95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .tag {
+            font-size: .63rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            letter-spacing: .3px
+        }
+
+        .tag-blue {
+            background: #e8f0fe;
+            color: var(--blue)
+        }
+
+        .tag-red {
+            background: #fde8e8;
+            color: var(--red)
+        }
+
+        .tag-gold {
+            background: #fef3c7;
+            color: #92400e
+        }
+
+        .tag-green {
+            background: #e8f5ee;
+            color: var(--green)
+        }
+
+        /* ── SENTIMENT BARS ─────────────────────────────────── */
+        .sent-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 9px
+        }
+
+        .sent-lbl {
+            width: 65px;
+            font-size: .72rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-align: right
+        }
+
+        .sent-track {
+            flex: 1;
+            height: 11px;
+            background: #f0ece4;
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .sent-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width .8s cubic-bezier(.25, .8, .25, 1)
+        }
+
+        .fill-pos {
+            background: linear-gradient(90deg, #1a7a4a, #34d399)
+        }
+
+        .fill-neg {
+            background: linear-gradient(90deg, #c0392b, #e57373)
+        }
+
+        .fill-neu {
+            background: linear-gradient(90deg, #d4a017, #fbbf24)
+        }
+
+        .sent-pct {
+            width: 36px;
+            font-size: .72rem;
+            font-weight: 700;
+            text-align: right
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: 180px
+        }
+
+        /* ── KEYPHRASE CLOUD ────────────────────────────────── */
+        .phrase-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding: 4px 0
+        }
+
+        .phrase {
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: .73rem;
+            font-weight: 600;
+            border: 1px solid;
+            cursor: default;
+            transition: transform .15s
+        }
+
+        .phrase:hover {
+            transform: scale(1.06)
+        }
+
+        /* ── DAMAGE SECTION ─────────────────────────────────── */
+        .damage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .dmg-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1px solid #f5c6c6;
+            background: #fef6f6;
+            transition: background .2s
+        }
+
+        .dmg-item:hover {
+            background: #fdeaea
+        }
+
+        .dmg-rank {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--red);
+            color: #fff;
+            font-size: .68rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px
+        }
+
+        .dmg-body {
+            flex: 1;
+            min-width: 0
+        }
+
+        .dmg-topic {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px
+        }
+
+        .dmg-quote {
+            font-size: .72rem;
+            color: var(--muted);
+            font-style: italic;
+            line-height: 1.5
+        }
+
+        .dmg-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            flex-wrap: wrap
+        }
+
+        .dmg-badge {
+            font-size: .63rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px
+        }
+
+        .sev-h {
+            background: #fde8e8;
+            color: var(--red)
+        }
+
+        .sev-m {
+            background: #fef3c7;
+            color: #92400e
+        }
+
+        .dmg-score {
+            margin-left: auto;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--red)
+        }
+
+        /* ── TIMELINE CHART ─────────────────────────────────── */
+        .timeline-wrap {
+            position: relative;
+            height: 200px
+        }
+
+        /* ── AMPLIFIERS TABLE ───────────────────────────────── */
+        .amp-table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        .amp-table th {
+            font-size: .67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 6px 8px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            letter-spacing: .4px
+        }
+
+        .amp-table td {
+            font-size: .76rem;
+            padding: 8px 8px;
+            border-bottom: 1px solid #f0ece4;
+            color: var(--text)
+        }
+
+        .amp-table tr:last-child td {
+            border: none
+        }
+
+        .amp-table tr:hover td {
+            background: #faf8f3
+        }
+
+        .plat-tag {
+            font-size: .63rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px
+        }
+
+        .ptx {
+            background: #e8f5fe;
+            color: var(--x)
+        }
+
+        .pfb {
+            background: #e8f0fe;
+            color: var(--fb)
+        }
+
+        .pig {
+            background: #fde8ee;
+            color: var(--ig)
+        }
+
+        /* ── LANGUAGE BADGES ────────────────────────────────── */
+        .lang-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .lang-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            min-width: 70px;
+            padding: 10px 8px;
+            background: #faf8f3;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .lang-code {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--accent)
+        }
+
+        .lang-name {
+            font-size: .65rem;
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        .lang-count {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text)
+        }
+
+        /* ── PLATFORM ROWS ──────────────────────────────────── */
+        .plat-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid #f0ece4
+        }
+
+        .plat-row:last-child {
+            border: none
+        }
+
+        .plat-ico {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            flex-shrink: 0
+        }
+
+        .plat-ico.x-ico {
+            background: #e8f5fe
+        }
+
+        .plat-ico.fb-ico {
+            background: #e8f0fe
+        }
+
+        .plat-ico.ig-ico {
+            background: #fde8ee
+        }
+
+        .plat-name {
+            font-size: .8rem;
+            font-weight: 600;
+            width: 85px
+        }
+
+        .plat-track {
+            flex: 1;
+            height: 9px;
+            background: #f0ece4;
+            border-radius: 5px;
+            overflow: hidden
+        }
+
+        .plat-fill {
+            height: 100%;
+            border-radius: 5px
+        }
+
+        .xf {
+            background: linear-gradient(90deg, var(--x), #38bdf8)
+        }
+
+        .ff {
+            background: linear-gradient(90deg, var(--fb), #60a5fa)
+        }
+
+        .if {
+            background: linear-gradient(90deg, var(--ig), #f59e0b)
+        }
+
+        .plat-val {
+            font-size: .76rem;
+            font-weight: 700;
+            width: 55px;
+            text-align: right;
+            color: var(--text)
+        }
+
+        /* ── COMMENT FEED ───────────────────────────────────── */
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 3px
+        }
+
+        .cmt {
+            background: #faf8f3;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            transition: background .18s
+        }
+
+        .cmt:hover {
+            background: #f5f1e9
+        }
+
+        .cmt.neg-cmt {
+            border-left: 3px solid var(--red)
+        }
+
+        .cmt.pos-cmt {
+            border-left: 3px solid var(--green)
+        }
+
+        .cmt.neu-cmt {
+            border-left: 3px solid var(--yellow)
+        }
+
+        .cmt-hd {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 5px;
+            flex-wrap: wrap
+        }
+
+        .cmt-author {
+            font-size: .77rem;
+            font-weight: 700
+        }
+
+        .cmt-plat {
+            font-size: .63rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px
+        }
+
+        .cmt-time {
+            font-size: .65rem;
+            color: var(--muted);
+            margin-left: auto
+        }
+
+        .cmt-text {
+            font-size: .79rem;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 6px
+        }
+
+        .cmt-ft {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .sc {
+            font-size: .63rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px
+        }
+
+        .sc.pos {
+            background: #e8f5ee;
+            color: var(--green)
+        }
+
+        .sc.neg {
+            background: #fde8e8;
+            color: var(--red)
+        }
+
+        .sc.neu {
+            background: #fef3c7;
+            color: #92400e
+        }
+
+        .tox-badge {
+            font-size: .63rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #fde8e8;
+            color: #7f1d1d;
+            border: 1px solid #fca5a5
+        }
+
+        .lang-badge {
+            font-size: .63rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: #e8f0fe;
+            color: var(--blue)
+        }
+
+        .score-badge {
+            font-size: .63rem;
+            color: var(--muted);
+            margin-left: auto
+        }
+
+        /* ── FOOTER ─────────────────────────────────────────── */
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: var(--muted);
+            font-size: .7rem;
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+            background: var(--card)
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────────────── */
+        @media(max-width:1100px) {
+            .kpi-row {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        @media(max-width:820px) {
+
+            .profile-strip,
+            .grid2,
+            .grid3 {
+                grid-template-columns: 1fr
+            }
+
+            .kpi-row {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:480px) {
+            .kpi-row {
+                grid-template-columns: 1fr
+            }
+
+            .filters {
+                gap: 8px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="brand">
+            <div class="brand-icon">🔍</div>
+            <div>
+                <h1>PolitiLens</h1>
+                <div class="brand span"
+                    style="font-size:.7rem;color:#c9a84c;letter-spacing:1px;font-family:'Inter',sans-serif">SENTIMENT &
+                    TOPIC INTELLIGENCE</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-time" id="headerTime">–</div>
+            <div class="live-pill"><span class="live-dot"></span>LIVE ANALYSIS</div>
+        </div>
+    </div>
+
+    <div class="wrap">
+
+        <!-- PROFILE STRIP -->
+        <div class="profile-strip">
+            <div class="profile-card">
+                <img class="avatar" id="pAvatar" src="" alt="Politician" />
+                <div style="flex:1;min-width:0">
+                    <div class="pinfo-name" id="pName">–</div>
+                    <div class="pinfo-role" id="pRole">–</div>
+                    <div class="pinfo-meta" id="pMeta"></div>
+                    <div class="handles" id="pHandles"></div>
+                </div>
+            </div>
+            <div class="profile-card">
+                <img class="avatar-co" id="coLogo" src="" alt="Party" />
+                <div style="flex:1;min-width:0">
+                    <div class="pinfo-name" id="coName">–</div>
+                    <div class="pinfo-role" id="coTag">–</div>
+                    <div class="pinfo-meta" id="coMeta"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters">
+            <div class="flabel">⏱ Period</div>
+            <div class="pills" id="timePills">
+                <button class="pill" data-time="1D">24 Hours</button>
+                <button class="pill active" data-time="1W">7 Days</button>
+                <button class="pill" data-time="2W">14 Days</button>
+                <button class="pill" data-time="1M">30 Days</button>
+            </div>
+            <div class="filter-div"></div>
+            <div class="flabel">📡 Platform</div>
+            <div class="pills" id="platPills">
+                <button class="pill active" data-plat="ALL">All</button>
+                <button class="pill x-p" data-plat="X">𝕏 Twitter</button>
+                <button class="pill fb-p" data-plat="Facebook">Facebook</button>
+                <button class="pill ig-p" data-plat="Instagram">Instagram</button>
+            </div>
+            <div class="filter-div"></div>
+            <div class="flabel">😶 Toxicity</div>
+            <div class="pills" id="toxPills">
+                <button class="pill active" data-tox="ALL">All</button>
+                <button class="pill" data-tox="true">⚠ Flagged</button>
+                <button class="pill" data-tox="false">Clean</button>
+            </div>
+        </div>
+
+        <!-- KPI ROW -->
+        <div class="kpi-row">
+            <div class="kpi perception-kpi">
+                <div class="kpi-top" style="background:linear-gradient(90deg,#c9a84c,#e8c878)"></div>
+                <canvas class="percept-ring" id="percRing"></canvas>
+                <div class="kpi-val" id="kpiPerc" style="color:#fff">–</div>
+                <div class="kpi-lbl">Perception Index</div>
+                <div class="kpi-delta" id="kpiPercDelta">–</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-top" style="background:linear-gradient(90deg,#1a4a8a,#60a5fa)"></div>
+                <div class="kpi-val" id="kpiReach">–</div>
+                <div class="kpi-lbl">Total Reach</div>
+                <div class="kpi-delta up" id="kpiReachD">–</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-top" style="background:linear-gradient(90deg,#1a7a4a,#34d399)"></div>
+                <div class="kpi-val" id="kpiSentScore">–</div>
+                <div class="kpi-lbl">Avg Sentiment</div>
+                <div class="kpi-delta" id="kpiSentD">–</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-top" style="background:linear-gradient(90deg,#c0392b,#e57373)"></div>
+                <div class="kpi-val" id="kpiTox">–</div>
+                <div class="kpi-lbl">Toxic Comments</div>
+                <div class="kpi-delta down" id="kpiToxD">–</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-top" style="background:linear-gradient(90deg,#c9a84c,#fbbf24)"></div>
+                <div class="kpi-val" id="kpiComment">–</div>
+                <div class="kpi-lbl">Comments Tracked</div>
+                <div class="kpi-delta up">↑ Cross-platform</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-top" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div>
+                <div class="kpi-val" id="kpiLang">–</div>
+                <div class="kpi-lbl">Languages Detected</div>
+                <div class="kpi-delta neu" id="kpiConfidence">–</div>
+            </div>
+        </div>
+
+        <!-- ROW 1: Sentiment + Chart -->
+        <div class="grid2">
+            <div class="card">
+                <div class="card-hd">
+                    <div class="card-title">📊 Sentiment Breakdown</div>
+                    <span class="tag tag-blue" id="cmtBadge">0 comments</span>
+                </div>
+                <div id="sentBars"></div>
+                <div class="chart-wrap" style="margin-top:10px"><canvas id="sentChart"></canvas></div>
+            </div>
+            <div class="card">
+                <div class="card-hd">
+                    <div class="card-title">🏷️ Keyphrase Extraction</div>
+                    <span class="tag tag-gold">AI-extracted · FR4</span>
+                </div>
+                <div class="phrase-cloud" id="phraseCloud"></div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Platform + Language + Topics -->
+        <div class="grid3">
+            <div class="card">
+                <div class="card-hd">
+                    <div class="card-title">📡 Platform Split</div>
+                </div>
+                <div id="platBreak"></div>
+            </div>
+            <div class="card">
+                <div class="card-hd">
+                    <div class="card-title">🌍 Language Detection</div>
+                    <span class="tag tag-blue">FR4</span>
+                </div>
+                <div class="lang-grid" id="langGrid"></div>
+            </div>
+            <div class="card">
+                <div class="card-hd">
+                    <div class="card-title">🧩 Topic Clusters</div>
+                    <span class="tag tag-gold">FR4 · Embedding</span>
+                </div>
+                <div class="phrase-cloud" id="topicCloud"></div>
+            </div>
+        </div>
+
+        <!-- FR6: DAMAGE MODULE -->
+        <div class="card full" style="margin-bottom:16px;border-left:4px solid var(--red)">
+            <div class="card-hd">
+                <div class="card-title">⚠️ &nbsp;What's Damaging Him — Root Cause Analysis</div>
+                <span class="tag tag-red">FR6 · Perception Risk</span>
+            </div>
+            <div class="grid2" style="margin-bottom:0;gap:16px">
+                <div>
+                    <div
+                        style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">
+                        Top Negative Topics</div>
+                    <div class="damage-list" id="damageList"></div>
+                </div>
+                <div>
+                    <div
+                        style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">
+                        Top Amplifier Accounts</div>
+                    <table class="amp-table">
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Platform</th>
+                                <th>Engagement</th>
+                                <th>Tone</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ampTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAMAGE TIMELINE -->
+        <div class="card full" style="margin-bottom:16px">
+            <div class="card-hd">
+                <div class="card-title">📉 Damage Timeline — When Negativity Spiked</div>
+                <span class="tag tag-red">FR6 · Timeline</span>
+            </div>
+            <div class="timeline-wrap"><canvas id="dmgChart"></canvas></div>
+        </div>
+
+        <!-- COMMENT FEED -->
+        <div class="card full" style="margin-bottom:16px">
+            <div class="card-hd">
+                <div class="card-title">💬 Live Comment Intelligence Feed</div>
+                <span class="tag tag-blue" id="feedCount">0 shown</span>
+            </div>
+            <div class="feed" id="feed"></div>
+        </div>
+
+    </div><!-- /wrap -->
+
+    <div class="footer">PolitiLens &copy; 2026 — Sentiment & Topic Intelligence Dashboard &nbsp;·&nbsp; FR4 / FR5 / FR6
+        Compliant &nbsp;·&nbsp; Demo Mode — Dummy Data Only</div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

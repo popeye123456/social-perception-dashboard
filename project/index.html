@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>PolitiPulse — Social Perception Dashboard</title>
+  <meta name="description"
+    content="Unified social media perception analytics dashboard for politicians across X, Facebook and Instagram" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #fdf6e3;
+      --surface: #111827;
+      --card: #161d2e;
+      --border: #1e2d45;
+      --accent: #3b82f6;
+      --accent2: #8b5cf6;
+      --accent3: #06b6d4;
+      --green: #10b981;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --orange: #f97316;
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --muted2: #94a3b8;
+      --x: #1da1f2;
+      --fb: #1877f2;
+      --ig: #e1306c;
+      --shadow: 0 8px 32px rgba(0, 0, 0, .45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: linear-gradient(90deg, #0f1729 0%, #111827 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px)
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .topbar-brand .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px
+    }
+
+    .topbar-brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, .12);
+      border: 1px solid rgba(16, 185, 129, .3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--green)
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.75)
+      }
+    }
+
+    .last-refresh {
+      font-size: .72rem;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px
+    }
+
+    /* PROFILE SECTION */
+    .profile-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px
+    }
+
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59, 130, 246, .05), rgba(139, 92, 246, .05));
+      pointer-events: none
+    }
+
+    .profile-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow)
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      object-fit: cover;
+      flex-shrink: 0
+    }
+
+    .avatar-company {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 3px solid var(--accent3);
+      object-fit: cover;
+      flex-shrink: 0
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .profile-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .profile-role {
+      font-size: .78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px
+    }
+
+    .profile-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .72rem;
+      color: var(--muted2)
+    }
+
+    .meta-item span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .social-handles {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap
+    }
+
+    .handle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: .68rem;
+      font-weight: 600;
+      text-decoration: none
+    }
+
+    .handle.x {
+      background: rgba(29, 161, 242, .15);
+      color: var(--x);
+      border: 1px solid rgba(29, 161, 242, .3)
+    }
+
+    .handle.fb {
+      background: rgba(24, 119, 242, .15);
+      color: var(--fb);
+      border: 1px solid rgba(24, 119, 242, .3)
+    }
+
+    .handle.ig {
+      background: rgba(225, 48, 108, .15);
+      color: var(--ig);
+      border: 1px solid rgba(225, 48, 108, .3)
+    }
+
+    /* FILTERS BAR */
+    .filters-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .filter-label {
+      font-size: .72rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .pill {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted2);
+      transition: all .2s
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent)
+    }
+
+    .pill.x-pill.active {
+      background: var(--x);
+      border-color: var(--x)
+    }
+
+    .pill.fb-pill.active {
+      background: var(--fb);
+      border-color: var(--fb)
+    }
+
+    .pill.ig-pill.active {
+      background: var(--ig);
+      border-color: var(--ig)
+    }
+
+    .filter-sep {
+      width: 1px;
+      height: 28px;
+      background: var(--border)
+    }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 20px
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+      cursor: default
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow)
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 0 0 14px 14px
+    }
+
+    .kpi-card.blue::after {
+      background: linear-gradient(90deg, var(--accent), var(--accent2))
+    }
+
+    .kpi-card.green::after {
+      background: linear-gradient(90deg, var(--green), var(--accent3))
+    }
+
+    .kpi-card.red::after {
+      background: linear-gradient(90deg, var(--red), var(--orange))
+    }
+
+    .kpi-card.purple::after {
+      background: linear-gradient(90deg, var(--accent2), #ec4899)
+    }
+
+    .kpi-card.cyan::after {
+      background: linear-gradient(90deg, var(--accent3), var(--accent))
+    }
+
+    .kpi-icon {
+      font-size: 1.4rem;
+      margin-bottom: 8px
+    }
+
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px
+    }
+
+    .kpi-label {
+      font-size: .7rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .kpi-delta {
+      font-size: .72rem;
+      font-weight: 600;
+      margin-top: 4px
+    }
+
+    .kpi-delta.up {
+      color: var(--green)
+    }
+
+    .kpi-delta.down {
+      color: var(--red)
+    }
+
+    /* MAIN GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px
+    }
+
+    .full-width {
+      grid-column: 1/-1
+    }
+
+    /* CHART CARDS */
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: box-shadow .2s
+    }
+
+    .chart-card:hover {
+      box-shadow: var(--shadow)
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px
+    }
+
+    .card-title {
+      font-size: .9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .card-badge {
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(59, 130, 246, .15);
+      color: var(--accent)
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 200px
+    }
+
+    /* SENTIMENT BARS */
+    .sentiment-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px
+    }
+
+    .sent-label {
+      width: 70px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--muted2);
+      text-align: right
+    }
+
+    .sent-bar-track {
+      flex: 1;
+      height: 10px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 5px;
+      overflow: hidden
+    }
+
+    .sent-bar {
+      height: 100%;
+      border-radius: 5px;
+      transition: width .8s cubic-bezier(.22, .61, .36, 1)
+    }
+
+    .sent-bar.pos {
+      background: linear-gradient(90deg, var(--green), #34d399)
+    }
+
+    .sent-bar.neg {
+      background: linear-gradient(90deg, var(--red), var(--orange))
+    }
+
+    .sent-bar.neu {
+      background: linear-gradient(90deg, var(--yellow), #fbbf24)
+    }
+
+    .sent-pct {
+      width: 40px;
+      font-size: .75rem;
+      font-weight: 700;
+      text-align: right
+    }
+
+    /* TOPIC BUBBLES */
+    .topics-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px
+    }
+
+    .topic-bubble {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+      border: 1px solid;
+      cursor: default;
+      transition: transform .15s
+    }
+
+    .topic-bubble:hover {
+      transform: scale(1.05)
+    }
+
+    /* DAMAGE SIGNALS */
+    .damage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .damage-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(239, 68, 68, .05);
+      border: 1px solid rgba(239, 68, 68, .18);
+      border-radius: 10px;
+      transition: background .2s
+    }
+
+    .damage-item:hover {
+      background: rgba(239, 68, 68, .1)
+    }
+
+    .damage-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    .damage-text {
+      font-size: .78rem;
+      color: var(--muted2);
+      line-height: 1.5
+    }
+
+    .damage-text strong {
+      color: var(--text);
+      display: block;
+      font-size: .8rem;
+      margin-bottom: 2px
+    }
+
+    .damage-severity {
+      margin-left: auto;
+      flex-shrink: 0
+    }
+
+    .sev-badge {
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px
+    }
+
+    .sev-high {
+      background: rgba(239, 68, 68, .2);
+      color: var(--red)
+    }
+
+    .sev-med {
+      background: rgba(245, 158, 11, .2);
+      color: var(--yellow)
+    }
+
+    /* COMMENT FEED */
+    .comment-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px
+    }
+
+    .comment-item {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      border-radius(12px
+      }
+
+      ; border-radius:12px; padding:12px 14px; transition:background .2s
+    }
+
+    .comment-item:hover {
+      background:rgba(255, 255, 255, .06)
+    }
+
+    .comment-header {
+      display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap
+    }
+
+    .comment-author {
+      font-size:.78rem; font-weight:700; color:var(--text)
+    }
+
+    .comment-platform {
+      font-size:.65rem; font-weight:700; padding:2px 7px; border-radius:10px
+    }
+
+    .comment-platform.X {
+      background:rgba(29, 161, 242, .15); color:var(--x)
+    }
+
+    .comment-platform.Facebook {
+      background:rgba(24, 119, 242, .15); color:var(--fb)
+    }
+
+    .comment-platform.Instagram {
+      background:rgba(225, 48, 108, .15); color:var(--ig)
+    }
+
+    .comment-time {
+      font-size:.68rem; color:var(--muted); margin-left:auto
+    }
+
+    .comment-text {
+      font-size:.8rem; color:var(--muted2); line-height:1.6; margin-bottom:6px
+    }
+
+    .comment-footer {
+      display:flex; align-items:center; gap:8px
+    }
+
+    .sent-chip {
+      font-size:.65rem; font-weight:700; padding:2px 8px; border-radius:10px
+    }
+
+    .sent-chip.positive {
+      background:rgba(16, 185, 129, .15); color:var(--green)
+    }
+
+    .sent-chip.negative {
+      background:rgba(239, 68, 68, .15); color:var(--red)
+    }
+
+    .sent-chip.neutral {
+      background:rgba(245, 158, 11, .15); color:var(--yellow)
+    }
+
+    .comment-likes {
+      font-size:.7rem; color:var(--muted); display:flex; align-items:center; gap:3px; margin-left:auto
+    }
+
+    .comment-emotion {
+      font-size:.65rem; color:var(--muted); font-style:italic
+    }
+
+    .comment-location {
+      font-size:.65rem; color:var(--muted); display:flex; align-items:center; gap:3px
+    }
+
+    /* PLATFORM BREAKDOWN */
+    .platform-row {
+      display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255, 255, 255, .04)
+    }
+
+    .platform-row:last-child {
+      border-bottom:none
+    }
+
+    .plat-icon {
+      width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0
+    }
+
+    .plat-icon.x {
+      background:rgba(29, 161, 242, .15)
+    }
+
+    .plat-icon.fb {
+      background:rgba(24, 119, 242, .15)
+    }
+
+    .plat-icon.ig {
+      background:rgba(225, 48, 108, .15)
+    }
+
+    .plat-name {
+      font-size:.82rem; font-weight:600; width:90px
+    }
+
+    .plat-bar-track {
+      flex:1; height:8px; background:rgba(255, 255, 255, .06); border-radius:5px; overflow:hidden
+    }
+
+    .plat-bar {
+      height:100%; border-radius:5px
+    }
+
+    .plat-bar.x-bar {
+      background:linear-gradient(90deg, var(--x), #38bdf8)
+    }
+
+    .plat-bar.fb-bar {
+      background:linear-gradient(90deg, var(--fb), #60a5fa)
+    }
+
+    .plat-bar.ig-bar {
+      background:linear-gradient(90deg, var(--ig), #f59e0b)
+    }
+
+    .plat-val {
+      font-size:.78rem; font-weight:700; width:52px; text-align:right
+    }
+
+    /* GEO TABLE */
+    .geo-table {
+      width:100%; border-collapse:collapse
+    }
+
+    .geo-table th {
+      font-size:.68rem; font-weight:700; text-transform:uppercase; color:var(--muted); padding:6px 8px; text-align:left; border-bottom:1px solid var(--border)
+    }
+
+    .geo-table td {
+      font-size:.78rem; padding:8px 8px; border-bottom:1px solid rgba(255, 255, 255, .04); color:var(--muted2)
+    }
+
+    .geo-table tr:last-child td {
+      border-bottom:none
+    }
+
+    .geo-table tr:hover td {
+      background:rgba(255, 255, 255, .03); color:var(--text)
+    }
+
+    /* EMOTION GRID */
+    .emotion-grid {
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:8px
+    }
+
+    .emotion-item {
+      background:rgba(255, 255, 255, .04); border-radius:10px; padding:10px; text-align:center; transition:transform .2s
+    }
+
+    .emotion-item:hover {
+      transform:scale(1.04)
+    }
+
+    .emotion-icon {
+      font-size:1.4rem; margin-bottom:4px
+    }
+
+    .emotion-label {
+      font-size:.68rem; font-weight:600; color:var(--muted2); text-transform:capitalize
+    }
+
+    .emotion-count {
+      font-size:1rem; font-weight:800; margin:2px 0
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align:center; padding:24px; color:var(--muted); font-size:.72rem; border-top:1px solid var(--border); margin-top:8px
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1100px) {
+      .kpi-grid {
+        grid-template-columns:repeat(3, 1fr)
+      }
+    }
+
+    @media(max-width:850px) {
+      .profile-section {
+        grid-template-columns:1fr
+      }
+
+      .main-grid {
+        grid-template-columns:1fr
+      }
+
+      .kpi-grid {
+        grid-template-columns:repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:500px) {
+      .kpi-grid {
+        grid-template-columns:1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="logo-icon">📊</div>
+      <h1>PolitiPulse Dashboard</h1>
+    </div>
+    <div class="topbar-right">
+      <span class="last-refresh" id="lastRefresh">Last updated: --</span>
+      <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- PROFILE SECTION -->
+    <div class="profile-section">
+      <!-- Politician Profile -->
+      <div class="profile-card">
+        <img class="avatar" id="politicianAvatar" src="" alt="Politician" />
+        <div class="profile-info">
+          <div class="profile-name" id="politicianName">–</div>
+          <div class="profile-role" id="politicianRole">–</div>
+          <div class="profile-meta" id="politicianMeta"></div>
+          <div class="social-handles" id="socialHandles"></div>
+        </div>
+      </div>
+      <!-- Company / Party Profile -->
+      <div class="profile-card">
+        <img class="avatar-company" id="companyLogo" src="" alt="Party" />
+        <div class="profile-info">
+          <div class="profile-name" id="companyName">–</div>
+          <div class="profile-role" id="companyTagline">–</div>
+          <div class="profile-meta" id="companyMeta"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTERS BAR -->
+    <div class="filters-bar">
+      <div class="filter-group">
+        <span class="filter-label">⏱ Period</span>
+        <div class="filter-pills" id="timePills">
+          <button class="pill" data-time="1D">1 Day</button>
+          <button class="pill active" data-time="1W">1 Week</button>
+          <button class="pill" data-time="2W">2 Weeks</button>
+          <button class="pill" data-time="1M">1 Month</button>
+        </div>
+      </div>
+      <div class="filter-sep"></div>
+      <div class="filter-group">
+        <span class="filter-label">📡 Platform</span>
+        <div class="filter-pills" id="platformPills">
+          <button class="pill active" data-plat="ALL">All</button>
+          <button class="pill x-pill" data-plat="X">𝕏 Twitter</button>
+          <button class="pill fb-pill" data-plat="Facebook">Facebook</button>
+          <button class="pill ig-pill" data-plat="Instagram">Instagram</button>
+        </div>
+      </div>
+      <div class="filter-sep"></div>
+      <div class="filter-group">
+        <span class="filter-label">💬 Sentiment</span>
+        <div class="filter-pills" id="sentPills">
+          <button class="pill active" data-sent="ALL">All</button>
+          <button class="pill" data-sent="positive">Positive</button>
+          <button class="pill" data-sent="negative">Negative</button>
+          <button class="pill" data-sent="neutral">Neutral</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI GRID -->
+    <div class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-icon">👁️</div>
+        <div class="kpi-value" id="kpiReach">–</div>
+        <div class="kpi-label">Total Reach</div>
+        <div class="kpi-delta up" id="kpiReachDelta">–</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">❤️</div>
+        <div class="kpi-value" id="kpiLikes">–</div>
+        <div class="kpi-label">Reactions / Likes</div>
+        <div class="kpi-delta up">↑ 12.4%</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-icon">💬</div>
+        <div class="kpi-value" id="kpiComments">–</div>
+        <div class="kpi-label">Total Comments</div>
+        <div class="kpi-delta up">↑ 8.1%</div>
+      </div>
+      <div class="kpi-card cyan">
+        <div class="kpi-icon">🔁</div>
+        <div class="kpi-value" id="kpiShares">–</div>
+        <div class="kpi-label">Shares / Retweets</div>
+        <div class="kpi-delta up">↑ 19.3%</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-icon">😊</div>
+        <div class="kpi-value" id="kpiSentScore">–</div>
+        <div class="kpi-label">Sentiment Score</div>
+        <div class="kpi-delta" id="kpiSentDelta">–</div>
+      </div>
+    </div>
+
+    <!-- ROW 1: Sentiment + Topic Clusters -->
+    <div class="main-grid">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">📊 Sentiment Breakdown</div>
+          <span class="card-badge" id="totalCommentsBadge">0 comments</span>
+        </div>
+        <div style="margin-bottom:14px">
+          <div class="sentiment-row">
+            <span class="sent-label">Positive</span>
+            <div class="sent-bar-track">
+              <div class="sent-bar pos" id="posBar" style="width:0%"></div>
+            </div>
+            <span class="sent-pct" id="posPct">0%</span>
+          </div>
+          <div class="sentiment-row">
+            <span class="sent-label">Negative</span>
+            <div class="sent-bar-track">
+              <div class="sent-bar neg" id="negBar" style="width:0%"></div>
+            </div>
+            <span class="sent-pct" id="negPct">0%</span>
+          </div>
+          <div class="sentiment-row">
+            <span class="sent-label">Neutral</span>
+            <div class="sent-bar-track">
+              <div class="sent-bar neu" id="neuBar" style="width:0%"></div>
+            </div>
+            <span class="sent-pct" id="neuPct">0%</span>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="sentimentChart"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">🧩 Topic Clusters</div>
+          <span class="card-badge">AI-extracted</span>
+        </div>
+        <div class="topics-wrap" id="topicsWrap"></div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Platform Breakdown + Emotion Analysis -->
+    <div class="main-grid">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">📡 Platform Engagement</div>
+        </div>
+        <div id="platformBreakdown"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">🎭 Emotion Analysis</div>
+          <span class="card-badge">Tone Detection</span>
+        </div>
+        <div class="emotion-grid" id="emotionGrid"></div>
+      </div>
+    </div>
+
+    <!-- ROW 3: Chart over time (full width) -->
+    <div class="main-grid" style="margin-bottom:20px">
+      <div class="chart-card full-width">
+        <div class="card-header">
+          <div class="card-title">📈 Engagement Timeline</div>
+          <span class="card-badge" id="timelineBadge">–</span>
+        </div>
+        <div class="chart-wrap" style="height:220px"><canvas id="timelineChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ROW 4: Damage Signals + Geography -->
+    <div class="main-grid">
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">⚠️ Damage Signals</div>
+          <span class="card-badge" style="background:rgba(239,68,68,.15);color:var(--red)">Perception Risk</span>
+        </div>
+        <div class="damage-list" id="damageList"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">📍 Geographic Spread</div>
+        </div>
+        <table class="geo-table">
+          <thead>
+            <tr>
+              <th>Location</th>
+              <th>Comments</th>
+              <th>Top Sentiment</th>
+            </tr>
+          </thead>
+          <tbody id="geoTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ROW 5: Comment Feed (full width) -->
+    <div class="main-grid">
+      <div class="chart-card full-width">
+        <div class="card-header">
+          <div class="card-title">💬 Live Comment Feed</div>
+          <span class="card-badge" id="feedCount">0 shown</span>
+        </div>
+        <div class="comment-feed" id="commentFeed"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">PolitiPulse &copy; 2026 — Unified Social Perception Dashboard &nbsp;|&nbsp; Demo Mode — Dummy Data
+    Only &nbsp;|&nbsp; Powered by AI Analysis Engine</div>
+
+  <script>
+    // ─── DATA ───────────────────────────────────────────────────────────────
+    let RAW = null;
+    let activeTime = '1W';
+    let activePlat = 'ALL';
+    let activeSent = 'ALL';
+    let sentChart = null;
+    let timelineChart = null;
+
+    async function loadData() {
+      const r = await fetch('data/dummy_data.json');
+      RAW = await r.json();
+      initProfile();
+      render();
+    }
+
+    // ─── PROFILE ─────────────────────────────────────────────────────────────
+    function initProfile() {
+      const p = RAW.politician;
+      document.getElementById('politicianAvatar').src = p.avatar;
+      document.getElementById('politicianName').textContent = p.name;
+      document.getElementById('politicianRole').textContent = `${p.position} · ${p.constituency}`;
+      document.getElementById('politicianMeta').innerHTML = `
+    <div class="meta-item">📞 <span>${p.phone}</span></div>
+    <div class="meta-item">✉️ <span>${p.email}</span></div>
+    <div class="meta-item">🌐 <span>${p.website}</span></div>
+    <div class="meta-item">📍 <span>${p.state}, ${p.country}</span></div>
+  `;
+      document.getElementById('socialHandles').innerHTML = `
+    <a class="handle x" href="#">𝕏 ${p.social.x_handle}</a>
+    <a class="handle fb" href="#">f ${p.social.facebook_page}</a>
+    <a class="handle ig" href="#">📷 ${p.social.instagram_handle}</a>
+  `;
+      const c = p.company;
+      document.getElementById('companyLogo').src = c.logo;
+      document.getElementById('companyName').textContent = c.name;
+      document.getElementById('companyTagline').textContent = c.tagline;
+      document.getElementById('companyMeta').innerHTML = `
+    <div class="meta-item">🏭 <span>${c.industry}</span></div>
+    <div class="meta-item">🌐 <span>${c.website}</span></div>
+    <div class="meta-item">📅 <span>Founded ${c.founded}</span></div>
+    <div class="meta-item">📍 <span>${c.address}</span></div>
+  `;
+    }
+
+    // ─── FILTER LOGIC ────────────────────────────────────────────────────────
+    function getFilteredComments() {
+      if (!RAW) return [];
+      const tl = RAW.timeline[activeTime];
+      const start = new Date(tl.start), end = new Date(tl.end);
+      return RAW.comments.filter(c => {
+        const t = new Date(c.timestamp);
+        const inTime = t >= start && t <= end;
+        const inPlat = activePlat === 'ALL' || c.platform === activePlat;
+        const inSent = activeSent === 'ALL' || c.sentiment === activeSent;
+        return inTime && inPlat && inSent;
+      });
+    }
+
+    function getFilteredPosts() {
+      if (!RAW) return [];
+      const tl = RAW.timeline[activeTime];
+      const start = new Date(tl.start), end = new Date(tl.end);
+      return RAW.posts.filter(p => {
+        const t = new Date(p.posted_at);
+        return t >= start && t <= end && (activePlat === 'ALL' || p.platform === activePlat);
+      });
+    }
+
+    // ─── RENDER ──────────────────────────────────────────────────────────────
+    function render() {
+      const comments = getFilteredComments();
+      const posts = getFilteredPosts();
+      renderKPIs(comments, posts);
+      renderSentiment(comments);
+      renderTopics(comments);
+      renderPlatformBreakdown(comments);
+      renderEmotions(comments);
+      renderTimeline(posts);
+      renderDamage(comments);
+      renderGeo(comments);
+      renderFeed(comments);
+      document.getElementById('lastRefresh').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
+      document.getElementById('timelineBadge').textContent = RAW.timeline[activeTime].label;
+    }
+
+    function fmt(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+      return '' + n;
+    }
+
+    function renderKPIs(comments, posts) {
+      let reach = 0, likes = 0, shares = 0;
+      posts.forEach(p => {
+        reach += p.metrics.reach || 0;
+        likes += (p.metrics.likes || 0) + (p.metrics.loves || 0);
+        shares += (p.metrics.shares || 0);
+      });
+      const total = comments.length;
+      const pos = comments.filter(c => c.sentiment === 'positive').length;
+      const neg = comments.filter(c => c.sentiment === 'negative').length;
+      const score = total > 0 ? Math.round(((pos - neg) / total) * 100) : 0;
+      document.getElementById('kpiReach').textContent = fmt(reach);
+      document.getElementById('kpiLikes').textContent = fmt(likes);
+      document.getElementById('kpiComments').textContent = fmt(total);
+      document.getElementById('kpiShares').textContent = fmt(shares);
+      document.getElementById('kpiSentScore').textContent = (score >= 0 ? '+' : '') + score + '%';
+      const delta = document.getElementById('kpiSentDelta');
+      delta.textContent = score >= 50 ? '↑ Mostly Positive' : score >= 0 ? '→ Mixed' : '↓ Mostly Negative';
+      delta.className = 'kpi-delta ' + (score >= 50 ? 'up' : score >= 0 ? '' : 'down');
+      document.getElementById('kpiReachDelta').textContent = `↑ From ${fmt(Math.round(reach * .85))} last period`;
+    }
+
+    function renderSentiment(comments) {
+      const total = comments.length || 1;
+      const pos = comments.filter(c => c.sentiment === 'positive').length;
+      const neg = comments.filter(c => c.sentiment === 'negative').length;
+      const neu = comments.filter(c => c.sentiment === 'neutral').length;
+      const pp = Math.round(pos / total * 100), np = Math.round(neg / total * 100), nup = Math.round(neu / total * 100);
+      document.getElementById('posBar').style.width = pp + '%';
+      document.getElementById('negBar').style.width = np + '%';
+      document.getElementById('neuBar').style.width = nup + '%';
+      document.getElementById('posPct').textContent = pp + '%';
+      document.getElementById('negPct').textContent = np + '%';
+      document.getElementById('neuPct').textContent = nup + '%';
+      document.getElementById('totalCommentsBadge').textContent = comments.length + ' comments';
+      if (sentChart) sentChart.destroy();
+      const ctx = document.getElementById('sentimentChart').getContext('2d');
+      sentChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Positive', 'Negative', 'Neutral'],
+          datasets: [{ data: [pos, neg, neu], backgroundColor: ['#10b981', '#ef4444', '#f59e0b'], borderWidth: 0, hoverOffset: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { position: 'right', labels: { color: '#94a3b8', font: { size: 11 }, padding: 12 } }, tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.parsed} (${Math.round(ctx.parsed / total * 100)}%)` } } } }
+      });
+    }
+
+    function renderTopics(comments) {
+      const counts = {};
+      comments.forEach(c => { counts[c.topic] = (counts[c.topic] || 0) + 1 });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const colors = [
+        ['rgba(59,130,246,.15)', '#3b82f6'], ['rgba(16,185,129,.15)', '#10b981'],
+        ['rgba(239,68,68,.15)', '#ef4444'], ['rgba(245,158,11,.15)', '#f59e0b'],
+        ['rgba(139,92,246,.15)', '#8b5cf6'], ['rgba(6,182,212,.15)', '#06b6d4'],
+        ['rgba(249,115,22,.15)', '#f97316'], ['rgba(236,72,153,.15)', '#ec4899']
+      ];
+      const icons = { infrastructure: '🏗️', accountability: '⚖️', roads: '🛣️', education: '📚', political: '🗳️', water: '💧', farmers: '🌾', governance: '🏛️', corruption: '🚨', transparency: '🔍', healthcare: '🏥', default: '💬' };
+      const wrap = document.getElementById('topicsWrap');
+      wrap.innerHTML = sorted.map(([t, n], i) => {
+        const [bg, clr] = colors[i % colors.length];
+        const icon = icons[t] || icons.default;
+        return `<div class="topic-bubble" style="background:${bg};border-color:${clr};color:${clr}">${icon} ${t.charAt(0).toUpperCase() + t.slice(1)} <strong>(${n})</strong></div>`;
+      }).join('');
+    }
+
+    function renderPlatformBreakdown(comments) {
+      const counts = { X: 0, Facebook: 0, Instagram: 0 };
+      comments.forEach(c => { counts[c.platform] = (counts[c.platform] || 0) + 1 });
+      const total = Math.max(1, Object.values(counts).reduce((a, b) => a + b, 0));
+      const el = document.getElementById('platformBreakdown');
+      el.innerHTML = ['X', 'Facebook', 'Instagram'].map(p => {
+        const pct = Math.round(counts[p] / total * 100);
+        const icons = { X: '𝕏', Facebook: 'f', Instagram: '📷' };
+        const cls = { X: 'x', Facebook: 'fb', Instagram: 'ig' };
+        return `<div class="platform-row">
+      <div class="plat-icon ${cls[p]}">${icons[p]}</div>
+      <div class="plat-name">${p}</div>
+      <div class="plat-bar-track"><div class="plat-bar ${cls[p]}-bar" style="width:${pct}%"></div></div>
+      <div class="plat-val">${counts[p]} <span style="color:var(--muted);font-weight:400">(${pct}%)</span></div>
+    </div>`;
+      }).join('');
+    }
+
+    function renderEmotions(comments) {
+      const counts = {};
+      comments.forEach(c => { if (c.emotion) counts[c.emotion] = (counts[c.emotion] || 0) + 1 });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const icons = { joy: '😊', anger: '😡', frustration: '😤', hope: '🙏', gratitude: '🤗', pride: '🦁', distrust: '🤨', suspicion: '🕵️', sarcasm: '😏', excitement: '🎉', support: '💪', disappointment: '😞', concern: '🤔', urgency: '⚡', fear: '😨', sadness: '😢' };
+      document.getElementById('emotionGrid').innerHTML = sorted.map(([e, n]) => `
+    <div class="emotion-item">
+      <div class="emotion-icon">${icons[e] || '💭'}</div>
+      <div class="emotion-count">${n}</div>
+      <div class="emotion-label">${e.replace('_', ' ')}</div>
+    </div>`).join('');
+    }
+
+    function renderTimeline(posts) {
+      const labels = [], data = [];
+      const days = activeTime === '1D' ? 1 : activeTime === '1W' ? 7 : activeTime === '2W' ? 14 : 30;
+      const now = new Date();
+      for (let i = days; i >= 0; i--) {
+        const d = new Date(now); d.setDate(d.getDate() - i);
+        const lbl = d.toLocaleDateString('en', { month: 'short', day: 'numeric' });
+        labels.push(lbl);
+        // aggregate engagement per day using synthetic curve
+        const eng = posts.reduce((s, p) => {
+          const pd = new Date(p.posted_at);
+          const diff = Math.abs((d - pd) / (1000 * 60 * 60 * 24));
+          if (diff < 1.5) s += (p.metrics.likes || 0) + (p.metrics.comments || 0) + (p.metrics.shares || 0);
+          return s;
+        }, 0) + Math.floor(Math.random() * 500 + 100);
+        data.push(eng);
+      }
+      if (timelineChart) timelineChart.destroy();
+      const ctx = document.getElementById('timelineChart').getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 220);
+      grad.addColorStop(0, 'rgba(59,130,246,.35)');
+      grad.addColorStop(1, 'rgba(59,130,246,.01)');
+      timelineChart = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Engagement', data, fill: true, borderColor: '#3b82f6', backgroundColor: grad, tension: .4, pointRadius: 3, pointBackgroundColor: '#3b82f6', borderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#64748b', maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,.04)' } }, y: { ticks: { color: '#64748b', callback: v => fmt(v) }, grid: { color: 'rgba(255,255,255,.04)' } } } }
+      });
+    }
+
+    function renderDamage(comments) {
+      const neg = comments.filter(c => c.sentiment === 'negative');
+      const sig = {};
+      neg.forEach(c => { const k = c.topic; if (!sig[k]) sig[k] = { count: 0, examples: [] }; sig[k].count++; if (sig[k].examples.length < 1) sig[k].examples.push(c.text) });
+      const sorted = Object.entries(sig).sort((a, b) => b[1].count - a[1].count).slice(0, 5);
+      const icons = { accountability: '⚖️', corruption: '🚨', political: '🗳️', roads: '🛣️', healthcare: '🏥', farmers: '🌾', default: '⚠️' };
+      document.getElementById('damageList').innerHTML = sorted.map(([t, v], i) => `
+    <div class="damage-item">
+      <div class="damage-icon">${icons[t] || icons.default}</div>
+      <div class="damage-text">
+        <strong>${t.charAt(0).toUpperCase() + t.slice(1)} (${v.count} neg. comments)</strong>
+        ${v.examples[0] || ''}
+      </div>
+      <div class="damage-severity"><span class="sev-badge ${i < 2 ? 'sev-high' : 'sev-med'}">${i < 2 ? 'HIGH' : 'MED'}</span></div>
+    </div>`).join('') || '<div style="color:var(--muted);font-size:.8rem;text-align:center;padding:20px">No damage signals detected 🎉</div>';
+    }
+
+    function renderGeo(comments) {
+      const geo = {};
+      comments.forEach(c => {
+        const loc = (c.location || 'Unknown').split(',')[0].trim();
+        if (!geo[loc]) geo[loc] = { count: 0, pos: 0, neg: 0, neu: 0 };
+        geo[loc].count++;
+        geo[loc][c.sentiment === 'positive' ? 'pos' : c.sentiment === 'negative' ? 'neg' : 'neu']++;
+      });
+      const sorted = Object.entries(geo).sort((a, b) => b[1].count - a[1].count).slice(0, 8);
+      document.getElementById('geoTable').innerHTML = sorted.map(([l, v]) => {
+        const top = v.pos >= v.neg && v.pos >= v.neu ? '<span style="color:var(--green)">✅ Positive</span>' : v.neg >= v.neu ? '<span style="color:var(--red)">❌ Negative</span>' : '<span style="color:var(--yellow)">➖ Neutral</span>';
+        return `<tr><td>📍 ${l}</td><td>${v.count}</td><td>${top}</td></tr>`;
+      }).join('');
+    }
+
+    function renderFeed(comments) {
+      const sorted = [...comments].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      document.getElementById('feedCount').textContent = sorted.length + ' shown';
+      document.getElementById('commentFeed').innerHTML = sorted.map(c => `
+    <div class="comment-item">
+      <div class="comment-header">
+        <span class="comment-author">${c.author}</span>
+        <span class="comment-platform ${c.platform}">${c.platform === 'X' ? '𝕏 ' + c.platform : c.platform}</span>
+        <span class="comment-time">${new Date(c.timestamp).toLocaleString('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+      </div>
+      <div class="comment-text">${c.text}</div>
+      <div class="comment-footer">
+        <span class="sent-chip ${c.sentiment}">${c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1)}</span>
+        <span class="comment-emotion">🎭 ${(c.emotion || '').replace('_', ' ')}</span>
+        ${c.location ? `<span class="comment-location">📍 ${c.location}</span>` : ''}
+        <span class="comment-likes">❤️ ${c.likes || 0}</span>
+      </div>
+    </div>`).join('');
+    }
+
+    // ─── EVENT LISTENERS ─────────────────────────────────────────────────────
+    document.getElementById('timePills').addEventListener('click', e => {
+      if (!e.target.dataset.time) return;
+      document.querySelectorAll('[data-time]').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      activeTime = e.target.dataset.time;
+      render();
+    });
+
+    document.getElementById('platformPills').addEventListener('click', e => {
+      if (!e.target.dataset.plat) return;
+      document.querySelectorAll('[data-plat]').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      activePlat = e.target.dataset.plat;
+      render();
+    });
+
+    document.getElementById('sentPills').addEventListener('click', e => {
+      if (!e.target.dataset.sent) return;
+      document.querySelectorAll('[data-sent]').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      activeSent = e.target.dataset.sent;
+      render();
+    });
+
+    // ─── BOOT ────────────────────────────────────────────────────────────────
+    loadData();
+  </script>
+</body>
+
+</html>

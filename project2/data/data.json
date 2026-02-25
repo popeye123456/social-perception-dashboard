@@ -1,0 +1,866 @@
+{
+    "politician": {
+        "name": "Rt Hon. James Hartley",
+        "party": "Conservative & Unionist Party",
+        "constituency": "Hampshire South",
+        "position": "Secretary of State for Home Affairs",
+        "phone": "+44 20 7219 4182",
+        "email": "james.hartley.mp@parliament.uk",
+        "country": "United Kingdom",
+        "region": "South East England",
+        "website": "https://jameshartleymp.co.uk",
+        "avatar": "https://ui-avatars.com/api/?name=James+Hartley&size=200&background=1a3a6b&color=ffffff&bold=true",
+        "social": {
+            "x_handle": "@JamesHartleyMP",
+            "facebook_page": "JamesHartleyMP",
+            "instagram_handle": "@jamesmp_hampshire"
+        },
+        "office": "Home Office, 2 Marsham Street, Westminster, London SW1P 4DF",
+        "company": {
+            "name": "Conservative & Unionist Party",
+            "industry": "Political Party",
+            "website": "https://conservatives.com",
+            "logo": "https://ui-avatars.com/api/?name=CUP&size=80&background=0a2a6b&color=ffffff&bold=true",
+            "address": "4 Matthew Parker Street, Westminster, London SW1H 9HQ",
+            "founded": "1834",
+            "tagline": "Building a Britain where hard work is rewarded"
+        }
+    },
+    "posts": [
+        {
+            "id": "p001",
+            "platform": "X",
+            "post_id": "x_001",
+            "text": "Announcing our new Stop the Boats Migration Plan: tougher border controls, faster deportations, and a fair but firm asylum system. Britain must control its borders. #StopTheBoats #MigrationPlan",
+            "posted_at": "2026-02-19T10:00:00Z",
+            "metrics": {
+                "likes": 38400,
+                "shares": 12600,
+                "comments": 4820,
+                "impressions": 1240000,
+                "reach": 890000
+            }
+        },
+        {
+            "id": "p002",
+            "platform": "Facebook",
+            "post_id": "fb_001",
+            "text": "Today I announced a comprehensive new Migration Plan that puts British communities first. Stronger borders, fairer rules, and a clear pathway to tackle the small boats crisis. Read the full policy at the link below.",
+            "posted_at": "2026-02-19T10:20:00Z",
+            "metrics": {
+                "likes": 14200,
+                "loves": 1800,
+                "angry": 5600,
+                "shares": 4100,
+                "comments": 3210,
+                "reach": 310000
+            }
+        },
+        {
+            "id": "p003",
+            "platform": "Instagram",
+            "post_id": "ig_001",
+            "text": "Our plan. Our borders. Our future. 🇬🇧 Protecting British communities with clear migration policy. #Hampshire #ConservativeValues #BorderControl",
+            "posted_at": "2026-02-19T10:40:00Z",
+            "metrics": {
+                "likes": 21300,
+                "comments": 2140,
+                "saves": 1870,
+                "reach": 420000,
+                "impressions": 560000
+            }
+        },
+        {
+            "id": "p004",
+            "platform": "X",
+            "post_id": "x_002",
+            "text": "Met with Hampshire Police Chief today. Crime is down 8% in our region. Tough-on-crime policies are working. More funding coming for local policing. #SaferStreets #Hampshire",
+            "posted_at": "2026-02-16T09:30:00Z",
+            "metrics": {
+                "likes": 22100,
+                "shares": 5400,
+                "comments": 1980,
+                "impressions": 680000,
+                "reach": 490000
+            }
+        },
+        {
+            "id": "p005",
+            "platform": "Facebook",
+            "post_id": "fb_002",
+            "text": "Proud to announce an additional £12m in local policing funding for Hampshire South. Safer streets start with proper investment.",
+            "posted_at": "2026-02-16T09:00:00Z",
+            "metrics": {
+                "likes": 9800,
+                "loves": 1200,
+                "angry": 820,
+                "shares": 1900,
+                "comments": 1340,
+                "reach": 190000
+            }
+        }
+    ],
+    "comments": [
+        {
+            "id": "c001",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "Finally a politician who says what the public actually thinks. Full support here!",
+            "author": "@TrueBlue_Nick",
+            "timestamp": "2026-02-19T10:08:00Z",
+            "likes": 1240,
+            "sentiment": "positive",
+            "sentiment_score": 0.82,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "border_control"
+            ],
+            "keyphrases": [
+                "full support",
+                "public opinion"
+            ],
+            "emotion": "enthusiasm"
+        },
+        {
+            "id": "c002",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "This is outright racist dog-whistling dressed up as policy. Shameful.",
+            "author": "@RefugeesWelcomeUK",
+            "timestamp": "2026-02-19T10:12:00Z",
+            "likes": 2870,
+            "sentiment": "negative",
+            "sentiment_score": -0.91,
+            "language": "en",
+            "toxicity": true,
+            "topics": [
+                "migration",
+                "human_rights"
+            ],
+            "keyphrases": [
+                "racist",
+                "dog-whistling",
+                "shameful"
+            ],
+            "emotion": "anger"
+        },
+        {
+            "id": "c003",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "What about the illegal crossings we've seen rise 40% under your watch? Numbers don't lie.",
+            "author": "@FactCheckUK_",
+            "timestamp": "2026-02-19T10:19:00Z",
+            "likes": 3400,
+            "sentiment": "negative",
+            "sentiment_score": -0.74,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "accountability"
+            ],
+            "keyphrases": [
+                "illegal crossings",
+                "40% rise",
+                "numbers don't lie"
+            ],
+            "emotion": "frustration"
+        },
+        {
+            "id": "c004",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "Tough but fair. That's all we ask. Britain needs controlled immigration, not open borders.",
+            "author": "@SurreyVoter",
+            "timestamp": "2026-02-19T10:25:00Z",
+            "likes": 890,
+            "sentiment": "positive",
+            "sentiment_score": 0.71,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "policy"
+            ],
+            "keyphrases": [
+                "tough but fair",
+                "controlled immigration"
+            ],
+            "emotion": "agreement"
+        },
+        {
+            "id": "c005",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "Genuinely concerned this targets legal migrants and asylum seekers fleeing war. Where is the humanity?",
+            "author": "@HumanRightsLawyer",
+            "timestamp": "2026-02-19T10:33:00Z",
+            "likes": 1780,
+            "sentiment": "negative",
+            "sentiment_score": -0.68,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "human_rights",
+                "migration"
+            ],
+            "keyphrases": [
+                "legal migrants",
+                "asylum seekers",
+                "humanity"
+            ],
+            "emotion": "concern"
+        },
+        {
+            "id": "c006",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "This policy sounds great on paper but every promise before has failed. Show me the results.",
+            "author": "@SkepticalBrit",
+            "timestamp": "2026-02-19T10:40:00Z",
+            "likes": 2100,
+            "sentiment": "negative",
+            "sentiment_score": -0.55,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "accountability",
+                "migration"
+            ],
+            "keyphrases": [
+                "promises failed",
+                "show results"
+            ],
+            "emotion": "distrust"
+        },
+        {
+            "id": "c007",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "This reads like a plan designed to get votes, not save lives. Pure politics.",
+            "author": "@Labouractivist_Jo",
+            "timestamp": "2026-02-19T11:05:00Z",
+            "likes": 980,
+            "sentiment": "negative",
+            "sentiment_score": -0.61,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "political",
+                "migration"
+            ],
+            "keyphrases": [
+                "get votes",
+                "not save lives",
+                "pure politics"
+            ],
+            "emotion": "cynicism"
+        },
+        {
+            "id": "c008",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "Crossed the channel myself to flee persecution in 2019. This rhetoric is harmful and dehumanising.",
+            "author": "@AsylumSeekerUK",
+            "timestamp": "2026-02-19T11:20:00Z",
+            "likes": 4200,
+            "sentiment": "negative",
+            "sentiment_score": -0.88,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "human_rights",
+                "migration"
+            ],
+            "keyphrases": [
+                "flee persecution",
+                "rhetoric harmful",
+                "dehumanising"
+            ],
+            "emotion": "fear"
+        },
+        {
+            "id": "c009",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "The small boats crisis costs the UK taxpayer £6m a day. This plan is long overdue.",
+            "author": "@TaxpayerUK_Watch",
+            "timestamp": "2026-02-19T11:35:00Z",
+            "likes": 1560,
+            "sentiment": "positive",
+            "sentiment_score": 0.66,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "economy",
+                "migration"
+            ],
+            "keyphrases": [
+                "£6m a day",
+                "taxpayer",
+                "long overdue"
+            ],
+            "emotion": "validation"
+        },
+        {
+            "id": "c010",
+            "post_id": "p002",
+            "platform": "Facebook",
+            "text": "Utterly horrified. This government has NO compassion. Disgusting policy against vulnerable people.",
+            "author": "Sarah Atkinson",
+            "timestamp": "2026-02-19T10:28:00Z",
+            "likes": 3100,
+            "sentiment": "negative",
+            "sentiment_score": -0.95,
+            "language": "en",
+            "toxicity": true,
+            "topics": [
+                "human_rights",
+                "migration"
+            ],
+            "keyphrases": [
+                "no compassion",
+                "disgusting policy",
+                "vulnerable people"
+            ],
+            "emotion": "outrage"
+        },
+        {
+            "id": "c011",
+            "post_id": "p002",
+            "platform": "Facebook",
+            "text": "Yes! About time this government did something bold about the channel crossings. Bravo James.",
+            "author": "Derek Collins",
+            "timestamp": "2026-02-19T10:45:00Z",
+            "likes": 870,
+            "sentiment": "positive",
+            "sentiment_score": 0.79,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "border_control"
+            ],
+            "keyphrases": [
+                "bold action",
+                "channel crossings",
+                "bravo"
+            ],
+            "emotion": "enthusiasm"
+        },
+        {
+            "id": "c012",
+            "post_id": "p002",
+            "platform": "Facebook",
+            "text": "How will this affect my skilled worker visa? I came here legally and work in NHS. This is unfair.",
+            "author": "Dr. Priya Mehta",
+            "timestamp": "2026-02-19T11:10:00Z",
+            "likes": 2450,
+            "sentiment": "negative",
+            "sentiment_score": -0.72,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "nhs",
+                "policy"
+            ],
+            "keyphrases": [
+                "skilled worker visa",
+                "came legally",
+                "NHS",
+                "unfair"
+            ],
+            "emotion": "anxiety"
+        },
+        {
+            "id": "c013",
+            "post_id": "p002",
+            "platform": "Facebook",
+            "text": "Rhetoric, rhetoric, rhetoric. When will you sort out cost of living instead?",
+            "author": "Mike Hanson",
+            "timestamp": "2026-02-19T11:30:00Z",
+            "likes": 1890,
+            "sentiment": "negative",
+            "sentiment_score": -0.63,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "economy",
+                "accountability"
+            ],
+            "keyphrases": [
+                "cost of living",
+                "rhetoric",
+                "sort out"
+            ],
+            "emotion": "frustration"
+        },
+        {
+            "id": "c014",
+            "post_id": "p003",
+            "platform": "Instagram",
+            "text": "Strong stand 💪🇬🇧 British people come first. Hartley for PM!",
+            "author": "@britishandproud_55",
+            "timestamp": "2026-02-19T11:00:00Z",
+            "likes": 1340,
+            "sentiment": "positive",
+            "sentiment_score": 0.88,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "political"
+            ],
+            "keyphrases": [
+                "come first",
+                "Hartley for PM"
+            ],
+            "emotion": "enthusiasm"
+        },
+        {
+            "id": "c015",
+            "post_id": "p003",
+            "platform": "Instagram",
+            "text": "Inflammatory and divisive. I am ashamed of this government. 🤦",
+            "author": "@concerned_uk_mum",
+            "timestamp": "2026-02-19T11:15:00Z",
+            "likes": 2100,
+            "sentiment": "negative",
+            "sentiment_score": -0.77,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "human_rights"
+            ],
+            "keyphrases": [
+                "inflammatory",
+                "divisive",
+                "ashamed"
+            ],
+            "emotion": "shame"
+        },
+        {
+            "id": "c016",
+            "post_id": "p003",
+            "platform": "Instagram",
+            "text": "What about housing shortage? NHS waiting lists? You lot ignore real problems.",
+            "author": "@nhs_worker_UK",
+            "timestamp": "2026-02-19T11:40:00Z",
+            "likes": 3200,
+            "sentiment": "negative",
+            "sentiment_score": -0.69,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "nhs",
+                "housing",
+                "accountability"
+            ],
+            "keyphrases": [
+                "housing shortage",
+                "NHS waiting lists",
+                "ignore real problems"
+            ],
+            "emotion": "frustration"
+        },
+        {
+            "id": "c017",
+            "post_id": "p003",
+            "platform": "Instagram",
+            "text": "Ce projet de loi semble très problématique pour les réfugiés européens.",
+            "author": "@laurent.paris75",
+            "timestamp": "2026-02-19T12:00:00Z",
+            "likes": 340,
+            "sentiment": "negative",
+            "sentiment_score": -0.58,
+            "language": "fr",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "human_rights"
+            ],
+            "keyphrases": [
+                "réfugiés",
+                "problématique"
+            ],
+            "emotion": "concern"
+        },
+        {
+            "id": "c018",
+            "post_id": "p004",
+            "platform": "X",
+            "text": "Crime stats can be manipulated. Let me guess, knife crime is excluded? #LiesAndStatistics",
+            "author": "@DataSkepticUK",
+            "timestamp": "2026-02-16T09:42:00Z",
+            "likes": 1670,
+            "sentiment": "negative",
+            "sentiment_score": -0.64,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "crime",
+                "accountability"
+            ],
+            "keyphrases": [
+                "stats manipulated",
+                "knife crime excluded",
+                "lies"
+            ],
+            "emotion": "distrust"
+        },
+        {
+            "id": "c019",
+            "post_id": "p004",
+            "platform": "X",
+            "text": "Crime down 8%! This is the result of your leadership. Hampshire South is safer. Thank you!",
+            "author": "@HampshireMum_1984",
+            "timestamp": "2026-02-16T09:50:00Z",
+            "likes": 780,
+            "sentiment": "positive",
+            "sentiment_score": 0.84,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "crime",
+                "governance"
+            ],
+            "keyphrases": [
+                "crime down",
+                "safer",
+                "thank you"
+            ],
+            "emotion": "gratitude"
+        },
+        {
+            "id": "c020",
+            "post_id": "p004",
+            "platform": "X",
+            "text": "8% down but knife attacks up 22% in Winchester. Fake stats. Won't be fooled.",
+            "author": "@WinchesterTruth",
+            "timestamp": "2026-02-16T10:05:00Z",
+            "likes": 2300,
+            "sentiment": "negative",
+            "sentiment_score": -0.81,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "crime",
+                "accountability"
+            ],
+            "keyphrases": [
+                "knife attacks up",
+                "fake stats",
+                "won't be fooled"
+            ],
+            "emotion": "anger"
+        },
+        {
+            "id": "c021",
+            "post_id": "p004",
+            "platform": "X",
+            "text": "More police on our streets is always welcome. Long may it continue.",
+            "author": "@RetiredOfficer_Steve",
+            "timestamp": "2026-02-16T10:20:00Z",
+            "likes": 560,
+            "sentiment": "positive",
+            "sentiment_score": 0.73,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "crime",
+                "policing"
+            ],
+            "keyphrases": [
+                "more police",
+                "streets",
+                "welcome"
+            ],
+            "emotion": "support"
+        },
+        {
+            "id": "c022",
+            "post_id": "p005",
+            "platform": "Facebook",
+            "text": "£12m sounds huge but per officer it's barely a pay rise. You're fooling no one James.",
+            "author": "PoliceReform UK",
+            "timestamp": "2026-02-16T09:15:00Z",
+            "likes": 1430,
+            "sentiment": "negative",
+            "sentiment_score": -0.62,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "policing",
+                "economy"
+            ],
+            "keyphrases": [
+                "barely a pay rise",
+                "fooling no one"
+            ],
+            "emotion": "cynicism"
+        },
+        {
+            "id": "c023",
+            "post_id": "p005",
+            "platform": "Facebook",
+            "text": "Thank you for investing in our community safety. Hartley always delivers for Hampshire.",
+            "author": "Jane Whitmore",
+            "timestamp": "2026-02-16T09:30:00Z",
+            "likes": 410,
+            "sentiment": "positive",
+            "sentiment_score": 0.77,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "policing",
+                "governance"
+            ],
+            "keyphrases": [
+                "community safety",
+                "always delivers",
+                "Hampshire"
+            ],
+            "emotion": "gratitude"
+        },
+        {
+            "id": "c024",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "Absolute disgrace. Deport this fascist government! 🖕",
+            "author": "@AnarchistUK99",
+            "timestamp": "2026-02-19T13:00:00Z",
+            "likes": 890,
+            "sentiment": "negative",
+            "sentiment_score": -0.97,
+            "language": "en",
+            "toxicity": true,
+            "topics": [
+                "political",
+                "migration"
+            ],
+            "keyphrases": [
+                "fascist",
+                "disgrace",
+                "deport"
+            ],
+            "emotion": "rage"
+        },
+        {
+            "id": "c025",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "Neutral on migration but this policy has serious gaps re: international law obligations.",
+            "author": "@InternationalLaw_Prof",
+            "timestamp": "2026-02-19T13:30:00Z",
+            "likes": 1100,
+            "sentiment": "neutral",
+            "sentiment_score": -0.12,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "legal"
+            ],
+            "keyphrases": [
+                "international law",
+                "serious gaps",
+                "obligations"
+            ],
+            "emotion": "analytical"
+        },
+        {
+            "id": "c026",
+            "post_id": "p002",
+            "platform": "Facebook",
+            "text": "Warum macht die britische Regierung immer mehr anti-Einwanderer Politik?",
+            "author": "Klaus Berger",
+            "timestamp": "2026-02-19T14:00:00Z",
+            "likes": 210,
+            "sentiment": "negative",
+            "sentiment_score": -0.51,
+            "language": "de",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "political"
+            ],
+            "keyphrases": [
+                "anti-Einwanderer",
+                "Politik"
+            ],
+            "emotion": "concern"
+        },
+        {
+            "id": "c027",
+            "post_id": "p004",
+            "platform": "X",
+            "text": "Could do with some of those policing funds reaching rural Dorset as well, not just Hampshire!",
+            "author": "@DorsetFarmerTom",
+            "timestamp": "2026-02-16T11:00:00Z",
+            "likes": 640,
+            "sentiment": "neutral",
+            "sentiment_score": 0.08,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "policing",
+                "governance"
+            ],
+            "keyphrases": [
+                "rural Dorset",
+                "policing funds",
+                "not just Hampshire"
+            ],
+            "emotion": "concern"
+        },
+        {
+            "id": "c028",
+            "post_id": "p003",
+            "platform": "Instagram",
+            "text": "Bravo James 🏆 The silent majority is behind you. Don't let the Twitter mob win.",
+            "author": "@QuietPatriot_66",
+            "timestamp": "2026-02-19T14:30:00Z",
+            "likes": 780,
+            "sentiment": "positive",
+            "sentiment_score": 0.80,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "migration",
+                "political"
+            ],
+            "keyphrases": [
+                "silent majority",
+                "behind you",
+                "Twitter mob"
+            ],
+            "emotion": "solidarity"
+        },
+        {
+            "id": "c029",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "Disappointed that my MP supports this. Will be reconsidering my vote at the next election.",
+            "author": "@FormerConVoter",
+            "timestamp": "2026-02-19T15:00:00Z",
+            "likes": 1920,
+            "sentiment": "negative",
+            "sentiment_score": -0.71,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "political",
+                "accountability"
+            ],
+            "keyphrases": [
+                "reconsider vote",
+                "former supporter",
+                "disappointed"
+            ],
+            "emotion": "disappointment"
+        },
+        {
+            "id": "c030",
+            "post_id": "p001",
+            "platform": "X",
+            "text": "What about the Windrush generation? Always erasing the contributions of Commonwealth citizens.",
+            "author": "@WindrushJustice",
+            "timestamp": "2026-02-19T15:30:00Z",
+            "likes": 2680,
+            "sentiment": "negative",
+            "sentiment_score": -0.83,
+            "language": "en",
+            "toxicity": false,
+            "topics": [
+                "human_rights",
+                "migration",
+                "history"
+            ],
+            "keyphrases": [
+                "Windrush",
+                "erasing contributions",
+                "Commonwealth"
+            ],
+            "emotion": "anger"
+        }
+    ],
+    "damage_timeline": [
+        {
+            "hour": "10:00",
+            "neg_volume": 2,
+            "total": 5,
+            "event": "Policy announced"
+        },
+        {
+            "hour": "11:00",
+            "neg_volume": 6,
+            "total": 10,
+            "event": "NHS worker thread viral"
+        },
+        {
+            "hour": "12:00",
+            "neg_volume": 9,
+            "total": 13,
+            "event": "Human rights orgs respond"
+        },
+        {
+            "hour": "13:00",
+            "neg_volume": 12,
+            "total": 16,
+            "event": "Peak negativity"
+        },
+        {
+            "hour": "14:00",
+            "neg_volume": 10,
+            "total": 14,
+            "event": "Supporters rally"
+        },
+        {
+            "hour": "15:00",
+            "neg_volume": 11,
+            "total": 15,
+            "event": "Windrush thread trending"
+        },
+        {
+            "hour": "16:00",
+            "neg_volume": 8,
+            "total": 13,
+            "event": "Media cycle shifts"
+        },
+        {
+            "hour": "17:00",
+            "neg_volume": 6,
+            "total": 11,
+            "event": "Slight recovery"
+        },
+        {
+            "hour": "18:00",
+            "neg_volume": 5,
+            "total": 10,
+            "event": "Evening news pickup"
+        }
+    ],
+    "timeline": {
+        "1D": {
+            "label": "Last 24 Hours",
+            "hours": 24
+        },
+        "1W": {
+            "label": "Last 7 Days",
+            "hours": 168
+        },
+        "2W": {
+            "label": "Last 14 Days",
+            "hours": 336
+        },
+        "1M": {
+            "label": "Last 30 Days",
+            "hours": 720
+        }
+    }
+}
